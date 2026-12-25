@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-labelledby="title desc">
+<title id="title">Paperwing</title>
+<desc id="desc">A folded orange crane glides over layered hills and a rising sun. Your draft, in your voice.</desc>
+<style>
+@keyframes glide{0%,100%{transform:translate(0,0)}50%{transform:translate(12px,-14px)}}
+@keyframes trace{to{stroke-dashoffset:-108}}
+@keyframes fold{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.7)}}
+@media (prefers-reduced-motion:no-preference){
+.flight{animation:glide 6s ease-in-out infinite}
+.trail{animation:trace 8s linear infinite}
+.wing{transform-origin:20px 23px;animation:fold 3s ease-in-out infinite}
+}
+</style>
+<defs>
+<linearGradient id="sky" x2="1" y2=".55"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#ffdeb8"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffab66"/><stop offset="1" stop-color="#ffe7c4"/></linearGradient>
+<clipPath id="frame"><rect width="1200" height="340" rx="26"/></clipPath>
+<g id="bird">
+<path fill="#ff8851" class="wing" d="M14 24 13 1l14 20-6 10Z"/>
+<path fill="#e94415" d="m0 19 8-8 14 12 25-19-13 22-12 12-5-9-9-14Z"/>
+<path fill="#ff6a33" d="m17 29 30-25-20 24-5 10Z"/>
+<path fill="#b73211" d="m17 29 5 9 3-11 20-8Z"/>
+</g>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="1200" height="340" fill="url(#sky)"/>
+<circle cx="987" cy="189" r="140" fill="url(#sun)"/>
+<circle cx="987" cy="189" r="158" fill="none" stroke="#fff5df" stroke-width="2"/>
+<path fill="#f6bd90" d="M380 340 689 265 775 291 1040 174 1200 241V340Z"/>
+<path fill="#fdcfab" d="M732 340 1040 174 935 289 1200 250V340Z"/>
+<path fill="#da7951" d="M555 340 813 283 896 301 1200 194V340Z"/>
+<path fill="#993d2a" d="M754 340 1055 273 1200 306V340Z"/>
+<path fill="#652e27" d="M992 340 1200 254V340Z"/>
+<path class="trail" d="M1250 68C1110 27 1154 212 1050 173S1090 50 1091 130Q1094 258 881 172" stroke="#ae4927" stroke-width="2" stroke-dasharray="9 9" fill="none"/>
+<g class="flight">
+<use href="#bird" transform="translate(664 56) rotate(4) scale(4.6)"/>
+<use href="#bird" transform="translate(930 52) scale(1.23)" opacity=".7"/>
+<use href="#bird" transform="translate(997 85) scale(.76)" opacity=".6"/>
+</g>
+<g transform="translate(74 0)">
+<path d="M0 73h44" stroke="#e74a1d" stroke-width="4"/>
+<text x="61" y="79" font-family="sans-serif" font-weight="bold" letter-spacing="4" font-size="17" fill="#a63b19">ENGLISH WRITING EDITOR</text>
+<text y="201" font-family="Georgia,serif" font-size="124" letter-spacing="-6" fill="#28241f">Paper<tspan font-style="italic" fill="#d94516">wing</tspan></text>
+<text y="276" font-family="Georgia,serif" font-size="34" fill="#49382c">Your draft, in your voice.</text>
+</g></g></svg>

@@ -1,0 +1,7 @@
+.env
+.env.*
+*.gguf
+node_modules/
+.DS_Store
+*.log
+.openai/

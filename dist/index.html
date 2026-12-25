@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paperwing — AI Text Humanizer</title>
+<meta name="description" content="Rewrite English drafts in a voice that suits you. Choose a tone, use your own writing sample, and review each edit side by side.">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.classList.toggle("dark",localStorage.paperTheme==="dark")}catch{}</script>
+<script type="module" src="scene.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="world" aria-hidden="true"><canvas id="landscape"></canvas><div id="grain"></div></div>
+<header><div class="wrap bar">
+<a class="brand" href="./"><img src="mark.svg" alt="" width="40" height="36">Paperwing</a>
+<nav><button id="home" class="current">Humanizer</button><button data-open="how">How it works</button><button data-open="research">Research</button></nav>
+<div class="actions"><button data-open="history" class="history"><i data-i="history"></i><span>History</span></button><span class="divider"></span><button id="theme" class="icon" aria-label="Toggle dark mode"><i data-i="moon"></i></button><button id="menu" class="icon" aria-label="Menu" data-open="menu"><i data-i="menu"></i></button></div>
+</div></header>
+<main class="wrap">
+<div class="hero">
+<canvas id="flight" aria-label="A flock of folded paper cranes in flight"></canvas>
+<div class="intro"><h1>Make AI text<br>sound <em>human.</em></h1>
+<p>Turn AI-generated drafts into natural, clear writing<br class="wide"> that sounds like you.</p></div>
+</div>
+<section class="editor" aria-label="Text humanizer">
+<div class="tools">
+<span class="toneLabel">Tone</span>
+<div class="tones" role="group" aria-label="Writing tone">
+<button data-tone="Natural" aria-pressed="true"><i data-i="leaf"></i>Natural</button>
+<button data-tone="Casual" aria-pressed="false"><i data-i="coffee"></i>Casual</button>
+<button data-tone="Professional" aria-pressed="false"><i data-i="briefcase-business"></i>Professional</button>
+<button data-tone="Academic" aria-pressed="false"><i data-i="graduation-cap"></i>Academic</button>
+</div>
+<div class="options">
+<button id="qwen" data-open="model" aria-haspopup="dialog"><i data-i="sparkles"></i><span>AI model</span></button>
+<button id="voice" data-open="voice" aria-pressed="false"><i data-i="fingerprint"></i>My voice</button>
+<span class="divider"></span>
+<button class="icon" id="settings" data-open="settings" aria-label="Rewrite settings" title="Rewrite settings"><i data-i="sliders-horizontal"></i></button>
+</div>
+</div>
+<div class="panes">
+<section class="pane left">
+<div class="paneHead"><h2><i data-i="align-left"></i>Original text</h2><div class="mini"><button class="small" id="keep" hidden><i data-i="lock-keyhole"></i><span>Keep wording</span></button><button class="small" id="strength" data-open="strength" title="Rewrite strength"><span>Balanced</span><i data-i="chevron-down"></i></button><button id="clear" class="icon" aria-label="Clear text" title="Clear text"><i data-i="trash-2"></i></button></div></div>
+<div class="area"><textarea id="draft" aria-label="Original text" placeholder="Paste or type your AI-generated text here..." spellcheck="true"></textarea>
+<div id="start"><button id="paste" class="small"><i data-i="clipboard"></i>Paste text</button><button id="upload" title="TXT, MD, DOCX or text-based PDF up to 10 MB" class="small"><i data-i="upload"></i>Upload</button><input id="file" type="file" accept=".txt,.md,.docx,.pdf" hidden><button id="sample" class="small"><i data-i="file-text"></i>Try sample</button></div>
+</div>
+<div class="paneFoot"><div id="count" class="meta">0 / 10,000 words</div><button id="go" class="primary"><i data-i="wand-sparkles"></i>Humanize</button></div>
+</section>
+<section class="pane right" id="right">
+<div class="paneHead"><h2><i data-i="feather"></i>Humanized text</h2><div class="mini">
+<button id="compare" class="small" aria-pressed="false" hidden>Show edits</button>
+<button id="copy" class="icon" title="Copy text" aria-label="Copy humanized text" disabled><i data-i="copy"></i></button></div></div>
+<div class="area">
+<div id="progress" role="status" aria-live="polite" aria-atomic="true" hidden>
+<div class="stage"><span class="indicator"></span><div><strong>Analyze the full draft</strong><span class="progressInfo"></span></div></div>
+<div class="stage"><span class="indicator"></span><div><strong>Revise wording and flow</strong><span class="progressInfo"></span></div></div>
+<div class="stage"><span class="indicator"></span><div><strong>Check the revision</strong><span class="progressInfo"></span></div></div>
+</div>
+<textarea id="result" aria-label="Humanized text" placeholder="Your humanized text will appear here..." readonly></textarea><div id="changes" hidden></div></div>
+<div class="paneFoot"><div class="meta" id="outcount">0 words</div><div class="mini"><button class="small" id="finishLocal" hidden>Finish now</button><button class="small" id="stats" data-open="stats" hidden><i data-i="chart-no-axes-column"></i>Writing insights</button><button id="download" class="icon" aria-label="Download text" title="Download text" disabled><i data-i="download"></i></button></div></div>
+</section>
+</div>
+</section>
+<div class="under"><span id="privacy"><i data-i="lock-keyhole"></i>Your text stays on this device</span><button id="motion">Pause animation</button></div>
+</main>
+<dialog id="modal"><div class="modalHeader"><h2 id="modalTitle"></h2><button id="close" class="icon" aria-label="Close"><i data-i="x"></i></button></div><div id="body"></div></dialog>
+<div role="status" id="toast"></div>
+</body></html>
